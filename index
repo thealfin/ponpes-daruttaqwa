@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pondok Pesantren Daaruttaqwa: Salaf & Modern di Cianjur</title>
+    <!-- Ganti dengan link ikon Anda -->
+    <link rel="icon" type="image/png" href="img/Logo PPDT.png"> 
+    <meta name="description"
+        content="Pondok Pesantren Daaruttaqwa adalah pesantren kombinasi salaf dan modern di Cianjur, berkomitmen membentuk generasi Ulamaul Amilin, Imamal Muttaqin, dan Muttaqin.">
+    <meta name="keywords"
+        content="Pondok Pesantren, Pesantren Daaruttaqwa, Daaruttaqwa Cianjur, Pesantren Salaf Modern, Tahfidz Al-Qur'an, SMP IT, SMA IT, Cianjur, KH. Muhamad Solihin.">
+    <meta name="author" content="Pondok Pesantren Daaruttaqwa">
+    <meta property="og:title" content="Pondok Pesantren Daaruttaqwa - Cianjur" />
+    <meta property="og:description"
+        content="Membentuk generasi yang berilmu, beramal, dan bertakwa melalui pendidikan terpadu Salaf dan Modern." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://daruttaqwa.ponpes.id/" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Pondok Pesantren Daaruttaqwa" />
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind dengan Palet Warna Baru -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Palet Warna dari User: Hijau B0CE88, Kuning FFFD8F, Hijau Gelap 043915 (shadow/deep background)
+                        'deep-dark-green': '#043915', // Latar belakang utama (Body BG)
+                        'primary-card-bg': '#0A4F1C', // Warna latar belakang kartu/navbar (sedikit lebih terang dari deep-dark-green untuk kontras)
+                        'accent-light-green': '#B0CE88', // Warna Aksen Utama (Teks Highlight, Border)
+                        'highlight-yellow': '#FFFD8F', // Warna Sorotan/Neon Glow (Pendaftaran Button Hover)
+                        'logo-border': '#BFD83F', // Warna border baru: bfd83f
+                    },
+                    spacing: {
+                        '13': '3.25rem', // 52px (Digunakan untuk logo)
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Definisi variabel CSS menggunakan palet baru */
+        :root {
+            --primary: #0A4F1C; /* primary-card-bg */
+            --primary-glow: #FFFD8F; /* highlight-yellow */
+            --secondary: #B0CE88; /* accent-light-green */
+            --dark: #043915; /* deep-dark-green */
+            --darker: #0A4F1C; /* primary-card-bg */
+        }
+        
+        /* --- CSS UNTUK SEGI ENAM (HEXAGON) --- */
+        .hexagon-clip {
+            /* Membuat bentuk heksagonal menggunakan clip-path */
+            /* ROTASI 90 DERAJAT: Sisi rata di atas/bawah, lancip di kiri/kanan. */
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            
+            /* Pastikan elemen memiliki ukuran yang cukup untuk klip */
+            width: 52px; 
+            height: 52px; 
+        }
+        /* --- AKHIR CSS HEKSAGON --- */
+        
+        /* --- ANIMASI LATAR BELAKANG --- */
+        
+        /* Keyframes untuk pergerakan diagonal ke atas-kanan */
+        @keyframes subtle-move {
+            from {
+                /* Dimulai dari kiri bawah */
+                background-position: 0 0;
+            }
+            to {
+                /* Bergerak diagonal ke atas-kanan (diukur dalam px) */
+                /* Pergeseran negatif di Y untuk ke atas, positif di X untuk ke kanan */
+                background-position: 400px -400px; 
+            }
+        }
+
+        .animated-bg {
+            background-color: var(--dark);
+            /* Pola Heksagonal Kecil */
+            /* Menggunakan SVG dengan warna accent-light-green (#B0CE88) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.1'%3E%3Cpolygon points='50 0, 100 25, 100 75, 50 100, 0 75, 0 25' fill='%23B0CE88'/%3E%3C/svg%3E");
+            /* Mengatur ukuran pola. 40px x 40px akan memberikan pola yang lebih jelas */
+            background-size: 40px 40px; 
+            
+            /* Mengaplikasikan animasi: 120 detik, linear, berulang tak terbatas */
+            animation: subtle-move 120s linear infinite;
+        }
+
+        /* Animasi Ikon */
+        .group:hover .social-icon-bounce {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0) scale(1.1); }
+            50% { transform: translateY(-10px) scale(1.2); }
+            100% { transform: translateY(0) scale(1.1); }
+        }
+        /* Akhir Animasi */
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* Perubahan Body untuk menerapkan background animasi */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+        /* --- AKHIR ANIMASI LATAR BELAKANG --- */
+
+        h1, h2, h3, .game-font {
+            font-family: 'Ubuntu', sans-serif;
+        }
+
+        .hero-gradient {
+            /* Gradient dari Deep Dark Green transparan ke Deep Dark Green solid */
+            background: linear-gradient(to bottom, rgba(4, 57, 21, 0.3), rgba(4, 57, 21, 0.95));
+        }
+
+        .neon-glow {
+            /* Neon glow menggunakan highlight-yellow */
+            text-shadow: 0 0 15px var(--primary-glow), 0 0 30px var(--primary-glow);
+        }
+
+        .btn-glow:hover {
+            /* Shadow menggunakan highlight-yellow */
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Classes untuk Scroll Reveal */
+        .fade-in-bottom {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-bottom.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- STYLING BARU UNTUK HERO SECTION (Mirip Referensi) --- */
+        .hero-bg {
+            background-image: url('image_3d405e.png'); /* Gambar latar belakang */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efek parallax tipis */
+            position: relative;
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+            min-height: 70vh; /* Memastikan Hero Section terlihat tinggi */
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(4, 120, 87, 0.85); /* Overlay hijau 85% opacity */
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- STYLING BARU UNTUK NAVIGASI ADAPTIF --- */
+        .nav-transparent {
+            background-color: rgba(255, 255, 255, 0);
+            box-shadow: none;
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-opaque {
+            background-color: #047857; /* Hijau solid saat di-scroll */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Custom animation for icons */
+        .social-icon-bounce:hover {
+            animation: bounce 0.5s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+    </style>
+</head>
+
+<!-- Menambahkan class animated-bg pada <body> -->
+<body class="min-h-screen animated-bg">
+
+    <!-- ELEMEN AUDIO TERSEMBUNYI -->
+    <!-- Catatan: File media/Mars PPDS.mp3 tidak tersedia. Menggunakan placeholder. -->
+    <audio id="background-audio" loop>
+        <source src="media/Mars_PPDS.mp3" type="audio/mp3"
+            onerror="console.warn('Audio file not found: Mars_PPDS.mp3')">
+        Your browser does not support the audio element.
+    </audio>
+    <!-- AKHIR ELEMEN AUDIO -->
+
+    <!-- Header Section dengan Sticky Navbar -->
+    <!-- Menggunakan bg-primary-card-bg -->
+    <header id="navbar"
+        class="fixed w-full top-0 z-50 bg-opacity-90 backdrop-blur-md bg-primary-card-bg transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+
+                <!-- KELOMPOK KIRI: Logo dan Navigasi -->
+                <div class="flex items-center space-x-12">
+
+                    <!-- Logo PPSD -->
+                    <div class="flex items-center">
+                        <a href="#" class="flex items-center space-x-2 group">
+                            <!-- UKURAN: w-13 h-13 (52px) dengan BG-logo-border -->
+                            <div
+                                class="w-13 h-13 hexagon-clip flex items-center justify-center bg-logo-border overflow-hidden shadow-md">
+                                <!-- UKURAN: w-12 (48px) -->
+                                <img src="img/Logo PPDT.png" alt="Logo Pesantren Daaruttaqwa"
+                                    class="w-12 object-contain bg-transparent" onerror="this.onerror=null;this.src='https://placehold.co/48x48/B0CE88/043915?text=D';">
+                            </div>
+                            <span
+                                class="game-font font-bold text-xl md:text-2xl text-white group-hover:text-accent-light-green transition-all">
+                                Pon-Pes<br><span class="text-accent-light-green">Daaruttaqwa</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- Main Navigation - Desktop -->
+                    <nav class="hidden md:flex items-center space-x-6">
+                        <a href="#" class="nav-link text-white hover:text-accent-light-green transition-all">Beranda</a>
+                        <a href="#tentangkami" class="nav-link text-white hover:text-accent-light-green transition-all">Tentang Kami</a>
+                        <a href="#keunggulan" class="nav-link text-white hover:text-accent-light-green transition-all">Keunggulan</a>
+                        <a href="#pendaftaran" class="nav-link text-white hover:text-accent-light-green transition-all">Pendaftaran</a>
+                        <a href="#kontakkami" class="nav-link text-white hover:text-accent-light-green transition-all">Kontak</a>
+                    </nav>
+
+                </div> <!-- END: KELOMPOK KIRI -->
+
+                <!-- KELOMPOK KANAN: Mobile Menu Toggle -->
+                <div class="flex items-center space-x-3">
+                    <button id="mobileMenuToggle"
+                        class="md:hidden p-2 text-accent-light-green hover:text-white transition-all">
+                        <i class="ri-menu-line text-2xl"></i>
+                    </button>
+                </div>
+
+            </div>
+            <!-- Mobile Navigation Menu (Hidden by default) -->
+            <div id="mobileMenu" class="navbar-items h-0 md:hidden overflow-hidden transition-all">
+                <nav class="flex flex-col space-y-4 mt-4 px-2">
+                    <a href="#" class="text-white hover:text-accent-light-green py-2 border-b border-primary-card-bg transition-all">Beranda</a>
+                    <a href="#tentangkami" class="text-white hover:text-accent-light-green py-2 border-b border-primary-card-bg transition-all">Tentang Kami</a>
+                    <a href="#keunggulan" class="text-white hover:text-accent-light-green py-2 border-b border-primary-card-bg transition-all">Keunggulan</a>
+                    <a href="#pendaftaran" class="text-white hover:text-accent-light-green py-2 border-b border-primary-card-bg transition-all">Pendaftaran</a>
+                    <a href="#kontakkami" class="text-white hover:text-accent-light-green py-2 border-b border-primary-card-bg transition-all">Kontak</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16">
+        <!-- Video Background -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <video autoplay loop muted playsinline class="object-cover w-full h-full">
+                <!-- Catatan: File media/PPDS drone.mp4 tidak tersedia. Menggunakan fallback warna. -->
+                <source src="media/PPDS_drone.mp4" type="video/mp4"
+                    onerror="this.onerror=null;this.closest('div').style.backgroundColor='#043915'; this.remove();">
+            </video>
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="container mx-auto px-4 z-10 text-center md:text-left fade-in-bottom">
+            <div class="max-w-4xl mx-auto md:mx-0 ">
+                <h1
+                    class="text-4xl md:text-6xl font-bold mb-4 game-font tracking-wider neon-glow">
+                    Pondok Pesantren <span class="text-accent-light-green">Daaruttaqwa</span>
+                </h1>
+                <p class="text-lg md:text-xl text-accent-light-green mb-8">
+                    Membentuk Generasi Ulamaul Amilin, Imamal Muttaqin, dan Muttaqin. Berilmu, Beramal, dan Bertakwa.
+                </p>
+                <div
+                    class="flex flex-col sm:flex-row justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <!-- Tombol Pendaftaran -->
+                    <a href="#pendaftaran"
+                        class="btn-glow bg-accent-light-green hover:bg-highlight-yellow text-deep-dark-green font-medium py-3 px-8 rounded-full transition-all flex items-center justify-center space-x-2 shadow-lg">
+                        <i class="ri-graduation-cap-line"></i>
+                        <span>Daftar Sekarang</span>
+                    </a>
+                    <!-- Tombol Youtube -->
+                    <a href="https://youtube.com/@daaruttaqwatv6939?si=Og3ic-oEI7VuKbT7" target="_blank"
+                        class="btn-glow bg-transparent border-2 border-accent-light-green text-accent-light-green hover:bg-primary-card-bg hover:text-white font-medium py-3 px-8 rounded-full transition-all flex items-center justify-center space-x-2">
+                        <i class="ri-youtube-line"></i>
+                        <span>Youtube Channel</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="ri-arrow-down-line text-2xl text-highlight-yellow"></i>
+        </div>
+    </section>
+
+
+    <!-- Tentang Kami Section (Profil) -->
+    <!-- Menggunakan bg-deep-dark-green -->
+    <section class="py-16 bg-deep-dark-green fade-in-bottom" id="tentangkami">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold game-font mb-8 text-center">Profil Pondok Pesantren<span
+                    class="text-accent-light-green"> Daaruttaqwa</span></h2>
+
+            <div class="bg-primary-card-bg p-8 rounded-xl shadow-xl shadow-accent-light-green/10">
+                <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                    Pondok Pesantren Daaruttaqwa berdiri pada tanggal **25 Dzulhijjah 1430 H** di Kampung Babakan Sadewata RT 01 RW 01, Desa Sabandar, Kecamatan Karangtengah, Kabupaten Cianjur, Jawa Barat. Pesantren ini didirikan dan diasuh oleh **KH. Muhamad Solihin, S.Pd**, dengan tujuan membentuk generasi yang berilmu, beramal, dan bertakwa.
+                </p>
+                <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                    Sebagai pesantren kombinasi antara **salaf dan modern**, Daaruttaqwa mengintegrasikan nilai-nilai tradisi keilmuan Islam klasik dengan pendekatan pendidikan modern yang adaptif terhadap perkembangan zaman. Saat ini, pesantren menampung sekitar **500 santri** dari berbagai daerah.
+                </p>
+                <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                    Pesantren Daaruttaqwa memiliki sejumlah program unggulan, di antaranya: pendalaman tauhid, kajian kitab kuning, **tahfidz Al-Qur’an**, serta penerapan layanan berbasis teknologi untuk menunjang kegiatan belajar dan administrasi pesantren. Dalam pengembangannya, pesantren juga menaungi beberapa lembaga pendidikan formal, yaitu **PAUD, DTA, SMP IT, dan SMA IT**, sehingga santri memperoleh pendidikan agama dan umum secara seimbang.
+                </p>
+                <p class="text-accent-light-green font-semibold italic text-lg mt-8 text-center">
+                    Berlandaskan visi **“Ulamaul Amilin, Imamal Muttaqin, dan Muttaqin”**, Daaruttaqwa berkomitmen mencetak generasi muslim yang berilmu luas, berakhlak mulia, dan siap menjadi pemimpin umat di masa depan.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Keunggulan Section (Keunggulan / Misi) -->
+    <section class="py-16 bg-deep-dark-green fade-in-bottom" id="keunggulan">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold game-font mb-4 relative inline-block">
+                    4 Pilar <span class="text-accent-light-green">Keunggulan</span>
+                    <span
+                        class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-accent-light-green to-highlight-yellow"></span>
+                </h2>
+                <p class="text-gray-400 mt-2">Fondasi Pendidikan Daaruttaqwa dalam Menyiapkan Generasi Masa Depan</p>
+            </div>
+
+            <!-- Keunggulan Cards (Misi Carousel Logic will be reused) -->
+            <div class="relative overflow-hidden">
+                <div id="misiCarousel" class="flex transition-transform duration-500 ease-in-out">
+                    
+                    <!-- Keunggulan 1: Salaf–Modern Terpadu -->
+                    <div class="carousel-item2 flex-shrink-0 w-full md:w-1/2 lg:w-1/4 px-3">
+                        <div
+                            class="bg-primary-card-bg rounded-xl h-full p-6 shadow-lg hover:shadow-highlight-yellow/30 transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="text-center">
+                                <i class="ri-book-2-line text-5xl text-highlight-yellow mb-4"></i>
+                                <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Model Pendidikan Salaf–Modern Terpadu</h3>
+                                <p class="text-gray-300 text-sm">Menggabungkan tradisi keilmuan klasik (salaf) dengan pendekatan modern yang relevan, sehingga santri berakar kuat pada *turats* sekaligus adaptif pada perubahan zaman.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keunggulan 2: Fokus Qur’ani & Keilmuan Inti -->
+                    <div class="carousel-item2 flex-shrink-0 w-full md:w-1/2 lg:w-1/4 px-3">
+                        <div
+                            class="bg-primary-card-bg rounded-xl h-full p-6 shadow-lg hover:shadow-highlight-yellow/30 transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="text-center">
+                                <i class="ri-lightbulb-flash-line text-5xl text-highlight-yellow mb-4"></i>
+                                <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Fokus Qur’ani & Keilmuan Inti</h3>
+                                <p class="text-gray-300 text-sm">Penguatan tauhid, pendalaman kitab kuning, dan program tahfidz Al-Qur’an menjadikan pondok berorientasi pada akidah, adab, dan hafalan yang kokoh.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keunggulan 3: Ekosistem Pendidikan Lengkap -->
+                    <div class="carousel-item2 flex-shrink-0 w-full md:w-1/2 lg:w-1/4 px-3">
+                        <div
+                            class="bg-primary-card-bg rounded-xl h-full p-6 shadow-lg hover:shadow-highlight-yellow/30 transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="text-center">
+                                <i class="ri-building-line text-5xl text-highlight-yellow mb-4"></i>
+                                <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Ekosistem Pendidikan Lengkap</h3>
+                                <p class="text-gray-300 text-sm">Jalur pendidikan berjenjang—PAUD, DTA, SMP IT, hingga SMA IT—membentuk lintasan belajar yang terstruktur dan konsisten antara ilmu agama dan umum.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Keunggulan 4: Layanan Berbasis Teknologi -->
+                    <div class="carousel-item2 flex-shrink-0 w-full md:w-1/2 lg:w-1/4 px-3">
+                        <div
+                            class="bg-primary-card-bg rounded-xl h-full p-6 shadow-lg hover:shadow-highlight-yellow/30 transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="text-center">
+                                <i class="ri-wifi-line text-5xl text-highlight-yellow mb-4"></i>
+                                <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Layanan Berbasis Teknologi</h3>
+                                <p class="text-gray-300 text-sm">Pemanfaatan sistem dan layanan terintegrasi teknologi untuk pembelajaran dan administrasi meningkatkan efisiensi, transparansi, dan pengalaman santri–wali santri.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-4 mt-8">
+                <!-- Kontrol Carousel - Menggunakan ID Misi untuk Keunggulan -->
+                <button id="prevMisi"
+                    class="p-3 bg-primary-card-bg hover:bg-accent-light-green rounded-full text-accent-light-green hover:text-deep-dark-green transition-all shadow-md">
+                    <i class="ri-arrow-left-s-line text-xl"></i>
+                </button>
+                <button id="nextMisi"
+                    class="p-3 bg-primary-card-bg hover:bg-accent-light-green rounded-full text-accent-light-green hover:text-deep-dark-green transition-all shadow-md">
+                    <i class="ri-arrow-right-s-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container p-4 md:p-8 -mt-16 relative z-30"> <!-- Mengangkat konten ke atas hero -->
+
+        <!-- Bagian Unit Pendidikan (Referensi formulir_pendaftaran_santri.md) -->
+        <section id="unit" class="my-16">
+            <h2 class="text-3xl md:text-4xl text-center font-bold game-font mb-4">Unit Pendidikan <span
+                        class="text-accent-light-green text-center border-accent-light-green pb-2">Daaruttaqwa</span></h2>
+      
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- PAUD -->
+                <div class="bg-deep-dark-green fade-in-bottom p-6 rounded-xl card-shadow hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class="ri-school-line text-5xl text-highlight-yellow mb-4"></i>
+                    <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Pendidikan Anak Usia Dini (PAUD)</h3>
+                    <p class="text-gray-300 text-sm">Setara dengan TK. Fokus pada pengembangan & pertumbuhan anak dengan menggabungkan permainan dengan pendidikan di masa golden age.</p>
+                </div>
+                <!-- DTA/Setara SD -->
+                <div class="bg-deep-dark-green fade-in-bottom p-6 rounded-xl card-shadow hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class="ri-school-line text-5xl text-highlight-yellow mb-4"></i>
+                    <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Diniyah Takmiliyah Awwaliyah (DTA)</h3>
+                    <p class="text-gray-300 text-sm">Setara dengan SD/MI. Fokus pada dasar-dasar agama dan pembiasaan Qur'ani.</p>
+                </div>
+                <!-- MTs/Setara SMP -->
+                <div class="bg-deep-dark-green fade-in-bottom p-6 rounded-xl card-shadow hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class="ri-book-2-line text-5xl text-highlight-yellow mb-4"></i>
+                    <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Sekolah Menengah Pertama (SMP IT)</h3>
+                    <p class="text-gray-300 text-sm">Setara dengan SMP/MTS. Penguasaan ilmu alat (Nahwu/Shorof) dan kurikulum formal.</p>
+                </div>
+                <!-- SMA IT/Setara SMA -->
+                <div class="bg-deep-dark-green fade-in-bottom p-6 rounded-xl card-shadow hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class="ri-graduation-cap-line text-5xl text-highlight-yellow mb-4"></i>
+                    <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Sekolah Menengah Atas (SMA IT)</h3>
+                    <p class="text-gray-300 text-sm">Setara dengan SMA/MA. Pendalaman Kitab Kuning dan persiapan lanjut ke perguruan tinggi.</p>
+                </div>
+                <!-- Tahfiz -->
+                <div class="bg-deep-dark-green fade-in-bottom p-6 rounded-xl card-shadow hover:shadow-xl transition transform hover:-translate-y-1">
+                    <i class="ri-book-line text-5xl text-highlight-yellow mb-4"></i>
+                    <h3 class="font-bold text-xl game-font text-accent-light-green mb-3">Program Khusus Tahfiz</h3>
+                    <p class="text-gray-300 text-sm">Program intensif hafalan Al-Qur'an terintegrasi dengan jenjang MTs/MA.</p>
+                </div>
+            </div>
+                        <div class="flex justify-center space-x-4 mt-8">
+                <!-- Kontrol Carousel - Menggunakan ID Misi untuk Keunggulan -->
+                <button id="prevMisi"
+                    class="p-3 bg-primary-card-bg hover:bg-accent-light-green rounded-full text-accent-light-green hover:text-deep-dark-green transition-all shadow-md">
+                    <i class="ri-arrow-left-s-line text-xl"></i>
+                </button>
+                <button id="nextMisi"
+                    class="p-3 bg-primary-card-bg hover:bg-accent-light-green rounded-full text-accent-light-green hover:text-deep-dark-green transition-all shadow-md">
+                    <i class="ri-arrow-right-s-line text-xl"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Bagian Syarat Berkas (Referensi formulir_pendaftaran_santri.md) -->
+        <!-- <section id="syarat" class="my-16 p-8 bg-white rounded-xl card-shadow">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Dokumen Wajib Unggah</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                 Kolom Kiri -->
+                <!-- <div class="space-y-3">
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-file-image-line text-2xl text-yellow-500"></i>
+                        <span>Foto Terbaru Calon Santri (3x4/4x6)</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-file-text-line text-2xl text-yellow-500"></i>
+                        <span>Scan Akta Kelahiran</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-group-line text-2xl text-yellow-500"></i>
+                        <span>Scan Kartu Keluarga (KK)</span>
+                    </div>
+                </div> -->
+                 <!-- Kolom Kanan
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-certificate-line text-2xl text-yellow-500"></i>
+                        <span>Scan Ijazah/SKL Sekolah Terakhir</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-id-card-line text-2xl text-yellow-500"></i>
+                        <span>Scan KTP Ayah dan Ibu/Wali</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-gray-700 p-2 bg-gray-50 rounded-lg">
+                        <i class="ri-health-line text-2xl text-yellow-500"></i>
+                        <span>Surat Keterangan Sehat dari Dokter</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                 <a id="btn-daftar-syarat" href="#" class="accent-green text-white px-8 py-3 rounded-full font-bold hover:bg-green-700 transition duration-300 transform hover:scale-105">Lengkapi Berkas Anda di Formulir</a>
+            </div>
+        </section> -->
+        
+        <!-- Bagian Galeri -->
+        <section id="galeri" class="my-16">
+            <h2 class="text-3xl md:text-4xl font-bold game-font mb-8 text-center">Galeri<span
+                    class="text-accent-light-green"> Aktivitas Pesantren</span></h2>
+            <div class="grid sm:grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="relative overflow-hidden rounded-xl group card-shadow">
+                    <!-- image_3e249e.png -->
+                    <img src="image_3e249e.png" alt="Aktivitas Belajar Santri" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-semibold text-lg border-2 border-white p-2 rounded-lg">Kegiatan Belajar</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group card-shadow">
+                    <!-- image_3d405e.png -->
+                    <img src="image_3d405e.png" alt="Bangunan Utama Pesantren" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-semibold text-lg border-2 border-white p-2 rounded-lg">Fasilitas Modern</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group card-shadow">
+                    <!-- image_f92396.png -->
+                    <img src="image_f92396.png" alt="Santri Beribadah" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <p class="text-white font-semibold text-lg border-2 border-white p-2 rounded-lg">Pembinaan Akhlak</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Testimoni Section -->
+    <section class="py-16 bg-deep-dark-green fade-in-bottom">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold game-font mb-4">Apa Kata <span
+                        class="text-accent-light-green">Alumni?</span></h2>
+                <p class="text-gray-400">Kesaksian nyata dari lulusan Pondok Pesantren Daaruttaqwa.</p>
+            </div>
+            
+            <!-- Testimoni Card -->
+            <div class="bg-primary-card-bg p-8 rounded-xl shadow-2xl shadow-highlight-yellow/20 border border-accent-light-green/20">
+                <i class="ri-double-quotes-l text-4xl text-highlight-yellow mb-4"></i>
+                <blockquote class="text-xl italic text-gray-200 mb-6 leading-relaxed">
+                    “Belajar di Pondok Pesantren Daaruttaqwa bukan hanya membentuk saya menjadi pribadi yang berilmu, tetapi juga menanamkan kedisiplinan, adab, dan rasa tanggung jawab. Di sini saya tidak hanya diajarkan ilmu agama, tetapi juga bagaimana mengamalkannya dalam kehidupan sehari-hari. Sistem pembelajaran yang memadukan kitab kuning dengan pendidikan modern membuat saya siap menghadapi tantangan zaman tanpa meninggalkan nilai-nilai Islam. Saya bersyukur pernah menjadi bagian dari keluarga besar Daaruttaqwa.”
+                </blockquote>
+                <div class="text-right border-t border-accent-light-green/30 pt-4">
+                    <p class="font-semibold text-accent-light-green text-lg">Ahmad Buldansyah</p>
+                    <p class="text-sm text-gray-400">Alumnus Pondok Pesantren Daaruttaqwa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    </main>
+    <!-- Pendaftaran Section -->
+    <section class="p-16 bg-deep-dark-green fade-in-bottom" id="pendaftaran">
+        <div class="container mx-auto px-4 text-center max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold game-font mb-4">
+                Pendaftaran Santri Baru <span class="text-highlight-yellow">Telah Dibuka!</span>
+            </h2>
+            <p class="text-lg text-accent-light-green mb-10">
+                Wujudkan generasi Ulamaul Amilin! Gabung dalam ekosistem pendidikan Islam unggulan Salaf dan Modern.
+            </p>
+
+            <!-- Redaksi Pendaftaran (Placeholder Banner) -->
+            <div class="w-full h-auto mb-10">
+                <a href="https://drive.google.com/file/d/1Hz3HfrXR-1dsfTFaSRn0HoOdIfZeNfhd/view?usp=sharing" target="_blank">
+                    <img src="https://placehold.co/800x250/0A4F1C/B0CE88?text=Pendaftaran+Santri+Baru+(Banner+Placeholder)" 
+                         alt="Banner Pendaftaran Santri Baru" 
+                         class="w-full rounded-xl shadow-2xl shadow-highlight-yellow/30 border-4 border-accent-light-green">
+                </a>
+            </div>
+
+            <div class="flex justify-center">
+                <a href="#kontakkami"
+                    class="inline-flex items-center bg-accent-light-green hover:bg-highlight-yellow text-deep-dark-green font-bold py-4 px-10 rounded-full transition-all text-xl btn-glow transform hover:scale-105">
+                    <i class="ri-send-plane-line mr-3"></i> Hubungi Kami untuk Daftar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="pb-16 bg-deep-dark-green fade-in-bottom">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold game-font mb-6">Lokasi <span class="text-accent-light-green">Pesantren</span></h2>
+            <p class="text-gray-400 mb-8">Kp babakan Sadewata Rt 01 RW 01 Desa Sabandar Kecamatan Karangtengah Cianjur</p>
+            <!-- Menggunakan link Google Maps Daaruttaqwa -->
+            <div class="flex justify-center w-full">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Kp%20babakan%20Sadewata%20Rt%2001%20RW%2001%20Desa%20Sabandar%20Kecamatan%20Karangtengah%20Cianjur&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="450" 
+                    class="rounded-xl shadow-2xl shadow-deep-dark-green/50 border-4 border-primary-card-bg max-w-4xl"
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <!-- Menggunakan bg-primary-card-bg dan border-deep-dark-green -->
+    <footer class="md:p-16 bg-primary-card-bg border-t border-deep-dark-green pt-16 pb-8" id="kontakkami">
+        <div class="container mx-auto px-4">
+            <!-- Main Footer Content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Pesantren Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <span class="game-font font-bold text-xl text-white">Pon-Pes <span
+                                class="text-accent-light-green">Daaruttaqwa</span></span>
+                    </div>
+                    <p class="text-gray-400">Komitmen mencetak generasi muslim yang berilmu luas, berakhlak mulia, dan siap menjadi pemimpin umat di masa depan.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 game-font">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center">
+                                <i class="ri-arrow-right-s-line mr-2 text-accent-light-green"></i>Beranda
+                            </a></li>
+                        <li><a href="#tentangkami" class="text-gray-400 hover:text-white transition-colors flex items-center">
+                                <i class="ri-arrow-right-s-line mr-2 text-accent-light-green"></i>Tentang Kami
+                            </a></li>
+                        <li><a href="#keunggulan" class="text-gray-400 hover:text-white transition-colors flex items-center">
+                                <i class="ri-arrow-right-s-line mr-2 text-accent-light-green"></i>Keunggulan
+                            </a></li>
+                        <li><a href="#pendaftaran" class="text-gray-400 hover:text-white transition-colors flex items-center">
+                                <i class="ri-arrow-right-s-line mr-2 text-accent-light-green"></i>Pendaftaran
+                            </a></li>
+                        <li><a href="#kontakkami" class="text-gray-400 hover:text-white transition-colors flex items-center">
+                                <i class="ri-arrow-right-s-line mr-2 text-accent-light-green"></i>Kontak Kami
+                            </a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Kami -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 game-font">Hubungi Kami</h3>
+                    <p class="text-gray-400 mb-4">Informasi dan Layanan Pendaftaran:</p>
+                    <div class="space-y-4">
+                         <!-- WhatsApp - Menggunakan dummy/placeholder number karena tidak ada di data awal user -->
+                        <a href="https://wa.me/6287823425950" target="_blank"
+                            class="group text-accent-light-green hover:text-white transition-colors flex items-center space-x-2">
+                            <i class="ri-whatsapp-line text-3xl social-icon-bounce"></i>
+                            <span class="text-gray-400 hover:text-white">(+62) 878-2342-5950 (Info Pendaftaran)</span>
+                        </a>
+                        <p class="text-gray-400 flex items-start space-x-2">
+                            <i class="ri-map-pin-line text-3xl text-accent-light-green"></i>
+                            <span class="text-sm">Kp babakan Sadewata Rt 01 RW 01 Desa Sabandar Kecamatan Karangtengah Cianjur</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Media Sosial -->
+                <div>
+                    <h3 class="text-white font-semibold text-lg mb-6 game-font">Ikuti Kami</h3>
+                    <div class="flex space-x-6">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/share/1EK7TJGVzc/" target="_blank"
+                            class="group text-accent-light-green hover:text-highlight-yellow transition-colors transform">
+                            <i class="ri-facebook-line text-5xl social-icon-bounce"></i>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/pesantrendaaruttaqwa?igsh=MTM5OWJtdmV1eTJwdQ==" target="_blank"
+                            class="group text-accent-light-green hover:text-highlight-yellow transition-colors transform">
+                            <i class="ri-instagram-line text-5xl social-icon-bounce"></i>
+                        </a>
+                        <!-- Youtube -->
+                        <a href="https://youtube.com/@daaruttaqwatv6939?si=Og3ic-oEI7VuKbT7" target="_blank"
+                            class="group text-accent-light-green hover:text-highlight-yellow transition-colors transform">
+                            <i class="ri-youtube-line text-5xl social-icon-bounce"></i>
+                        </a>
+                         <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@pesantren.daaruttaqwa?_t=ZS-90cwYUK6cZm&_r=1" target="_blank"
+                            class="group text-accent-light-green hover:text-highlight-yellow transition-colors transform">
+                            <i class="ri-tiktok-line text-5xl social-icon-bounce"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-deep-dark-green">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                        © 2025 Pondok Pesantren Daaruttaqwa
+                    </div>
+                    <div class="flex flex-wrap justify-center space-x-4 text-sm text-gray-400">
+                        <a href="#" class="hover:text-white transition-colors mb-2 md:mb-0">Kebijakan Privasi</a>
+                        <a href="#" class="hover:text-white transition-colors mb-2 md:mb-0">Syarat & Ketentuan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // --- AUTOPLAY AUDIO (Memerlukan Interaksi Pengguna) ---
+        let isAudioPlayed = false;
+        const backgroundAudio = document.getElementById('background-audio');
+
+        function tryPlayAudio() {
+            if (isAudioPlayed) return;
+
+            const playPromise = backgroundAudio.play();
+
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        isAudioPlayed = true;
+                        // Hapus listener setelah berhasil
+                        document.removeEventListener('click', tryPlayAudio);
+                        document.removeEventListener('scroll', tryPlayAudio);
+                        document.removeEventListener('touchstart', tryPlayAudio);
+                    })
+                    .catch(error => {
+                        console.warn("Autoplay gagal, mencoba lagi pada interaksi berikutnya:", error);
+                    });
+            }
+        }
+
+        // Tambahkan listener interaksi untuk memulai audio
+        document.addEventListener('click', tryPlayAudio);
+        document.addEventListener('scroll', tryPlayAudio);
+        document.addEventListener('touchstart', tryPlayAudio);
+
+
+        // --- STICKY NAVBAR EFFECT ---
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            // Mengganti bg-primary-card-bg 
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // --- MOBILE MENU TOGGLE DAN CLOSE ON CLICK OUTSIDE ---
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('h-0')) {
+                mobileMenu.classList.remove('h-0');
+                mobileMenu.classList.add('h-auto', 'pb-4');
+                mobileMenuToggle.innerHTML = '<i class="ri-close-line text-2xl"></i>';
+            } else {
+                closeMobileMenu();
+            }
+        }
+        
+        function closeMobileMenu() {
+             mobileMenu.classList.add('h-0');
+             mobileMenu.classList.remove('h-auto', 'pb-4');
+             mobileMenuToggle.innerHTML = '<i class="ri-menu-line text-2xl"></i>';
+        }
+
+        mobileMenuToggle.addEventListener('click', function (event) {
+            event.stopPropagation(); // Mencegah event mencapai document click
+            toggleMobileMenu();
+        });
+
+        // Tutup menu mobile saat link di dalam menu diklik
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+        
+        // Fungsionalitas baru: Tutup menu saat mengklik di luar area menu mobile
+        document.addEventListener('click', function (event) {
+            // Pastikan klik terjadi di luar mobileMenu dan bukan pada toggle button
+            const isClickInsideMenu = mobileMenu.contains(event.target);
+            const isClickOnToggle = mobileMenuToggle.contains(event.target);
+            
+            // Cek apakah menu sedang terbuka DAN klik terjadi di luar menu dan toggle
+            if (!mobileMenu.classList.contains('h-0') && !isClickInsideMenu && !isClickOnToggle) {
+                closeMobileMenu();
+            }
+        });
+
+
+        // --- SCROLL REVEAL (FADE-IN-BOTTOM) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-bottom').forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+    </script>
+    <script>
+        // --- CAROUSEL SCRIPT 2 (Keunggulan/Misi Carousel) ---
+        // Diperbarui untuk menjadi carousel utama (diambil dari misiCarousel)
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const carousel = document.getElementById('misiCarousel');
+            const prevBtn = document.getElementById('prevMisi');
+            const nextBtn = document.getElementById('nextMisi');
+            const items = document.querySelectorAll('.carousel-item2');
+
+            let currentIndex = 0;
+
+            function getVisibleItems() {
+                if (window.innerWidth >= 1024) return 4;
+                if (window.innerWidth >= 768) return 2;
+                return 1;
+            }
+
+            function updateCarousel() {
+                if (items.length === 0) return;
+
+                const visibleItems = getVisibleItems();
+
+                // Dapatkan lebar item (termasuk margin/padding horizontal)
+                const itemContainer = items[0];
+                const itemWidth = itemContainer.offsetWidth; // Lebar W-full/md:w-1/2/lg:w-1/4
+                const paddingX = parseFloat(window.getComputedStyle(itemContainer).paddingLeft) + parseFloat(window.getComputedStyle(itemContainer).paddingRight);
+                const totalItemWidth = itemWidth; // Karena sudah w-1/4 dan px-3, kita asumsikan itemWidth adalah lebar total yang dibutuhkan.
+
+                // Jika visibleItems > jumlah item, jangan lakukan translasi
+                if (items.length <= visibleItems) {
+                    carousel.style.transform = `translateX(0px)`;
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                } else {
+                    if (currentIndex > items.length - visibleItems) {
+                        currentIndex = Math.max(0, items.length - visibleItems);
+                    }
+
+                    // Hitung offset berdasarkan currentIndex dan lebar item *relatif* terhadap container
+                    const containerWidth = carousel.parentElement.offsetWidth;
+                    const itemFraction = containerWidth / visibleItems;
+                    const offset = -currentIndex * itemFraction;
+
+                    carousel.style.transform = `translateX(${offset}px)`;
+
+                    prevBtn.disabled = currentIndex === 0;
+                    nextBtn.disabled = currentIndex >= items.length - visibleItems;
+                }
+                
+                prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+                nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+            }
+
+            prevBtn.addEventListener('click', function () {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                }
+            });
+
+            nextBtn.addEventListener('click', function () {
+                const visibleItems = getVisibleItems();
+
+                if (currentIndex < items.length - visibleItems) {
+                    currentIndex++;
+                    updateCarousel();
+                }
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                currentIndex = 0;
+                updateCarousel();
+            });
+
+            // Initialize
+            updateCarousel();
+        });
+
+            // Variabel untuk menampung link Google Form
+        // PENTING: GANTI TAUTAN INI DENGAN LINK GOOGLE FORM ANDA YANG SEBENARNYA!
+        const GOOGLE_FORM_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSdc_y-placeholder_form_id/viewform?usp=sf_link";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mengatur tautan Google Form ke semua tombol dan link terkait
+            document.getElementById('btn-daftar-utama').href = GOOGLE_FORM_LINK;
+            document.getElementById('btn-daftar-hero').href = GOOGLE_FORM_LINK;
+            document.getElementById('btn-daftar-syarat').href = GOOGLE_FORM_LINK;
+            document.getElementById('link-google-form-footer').href = GOOGLE_FORM_LINK;
+
+            // Logika untuk menampilkan pesan ke user bahwa link perlu diganti
+            if (GOOGLE_FORM_LINK.includes("placeholder")) {
+                console.warn("PERINGATAN: Link Google Form masih placeholder. Harap ganti variabel GOOGLE_FORM_LINK di dalam kode ini dengan tautan formulir Anda yang sebenarnya!");
+            }
+
+            // Logika Navigasi Transparan/Opaque saat di-scroll
+            const navbar = document.getElementById('navbar');
+            const navBrandText = document.getElementById('nav-brand-text');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    // Berubah menjadi opaque (solid green)
+                    navbar.classList.remove('nav-transparent');
+                    navbar.classList.add('nav-opaque');
+                    navBrandText.classList.remove('text-white');
+                    navBrandText.classList.add('text-yellow-400');
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-white');
+                        link.classList.add('text-yellow-400');
+                    });
+                } else {
+                    // Kembali menjadi transparan
+                    navbar.classList.remove('nav-opaque');
+                    navbar.classList.add('nav-transparent');
+                    navBrandText.classList.remove('text-yellow-400');
+                    navBrandText.classList.add('text-white');
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-yellow-400');
+                        link.classList.add('text-white');
+                    });
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Panggil sekali saat dimuat untuk mengatur status awal
+        });
+        
+            // Data Misi
+        const missions = [
+            { title: "Misi 1: Analisis Kebutuhan", content: "Tinjau dan dokumentasikan semua persyaratan proyek dari klien." },
+            { title: "Misi 2: Desain Arsitektur", content: "Rancang kerangka kerja dasar dan struktur data aplikasi." },
+            { title: "Misi 3: Pengembangan Inti", content: "Tulis modul kode utama untuk fitur-fitur penting." },
+            { title: "Misi 4: Pengujian & Debugging", content: "Lakukan pengujian menyeluruh untuk menghilangkan bug." },
+            { title: "Misi 5: Peluncuran", content: "Sebarkan aplikasi ke lingkungan produksi untuk umum." }
+        ];
+
+        let currentIndex = 0;
+        const totalMissions = missions.length;
+
+        // Mendapatkan elemen DOM
+        const misiJudulEl = document.getElementById('misi-judul');
+        const misiKontenEl = document.getElementById('misi-konten');
+        const misiIndexEl = document.getElementById('misi-index');
+        const nextButton = document.getElementById('nextMisi');
+        const prevButton = document.getElementById('prevMisi');
+
+        /**
+         * Fungsi untuk memperbarui tampilan konten misi.
+         */
+        function updateMissionDisplay() {
+            const mission = missions[currentIndex];
+            misiJudulEl.textContent = mission.title;
+            misiKontenEl.textContent = mission.content;
+            misiIndexEl.textContent = `${currentIndex + 1}/${totalMissions}`;
+            
+            // Opsional: berikan efek visual ketika konten berganti
+            const container = document.getElementById('misi-container');
+            container.classList.add('animate-pulse');
+            setTimeout(() => {
+                container.classList.remove('animate-pulse');
+            }, 500);
+        }
+
+        /**
+         * Fungsi untuk maju ke misi berikutnya dengan perulangan (looping).
+         */
+        function nextMisi() {
+            // Naikkan indeks
+            currentIndex++;
+            
+            // LOGIKA PERULANGAN: Jika melewati batas akhir, kembali ke 0
+            if (currentIndex >= totalMissions) {
+                currentIndex = 0;
+                console.log("Looping kembali ke misi awal.");
+            }
+
+            updateMissionDisplay();
+        }
+
+        /**
+         * Fungsi untuk mundur ke misi sebelumnya dengan perulangan (looping).
+         */
+        function prevMisi() {
+            // Turunkan indeks
+            currentIndex--;
+
+            // LOGIKA PERULANGAN: Jika melewati batas awal (kurang dari 0), kembali ke misi terakhir
+            if (currentIndex < 0) {
+                currentIndex = totalMissions - 1;
+                console.log("Looping kembali ke misi terakhir.");
+            }
+
+            updateMissionDisplay();
+        }
+
+        // Terapkan event listener ke tombol
+        nextButton.addEventListener('click', nextMisi);
+        prevButton.addEventListener('click', prevMisi);
+
+        // Inisialisasi tampilan saat halaman dimuat
+        window.onload = function() {
+            if (totalMissions > 0) {
+                updateMissionDisplay();
+            } else {
+                misiJudulEl.textContent = "Tidak Ada Misi";
+                misiKontenEl.textContent = "Daftar misi kosong. Silakan tambahkan misi.";
+                misiIndexEl.textContent = "0/0";
+            }
+        };
+
+    </script>
+    
+    <!-- Catatan: Script carousel gamesCarousel dihapus karena kontennya telah digabungkan ke misiCarousel. -->
+</body>
+
+</html>
